@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d"><title id="t">Twin Screen Doodle concept art</title><desc id="d">A dual-screen handheld on a messy desk, its stylus sweeping a rainbow landscape across the touch screen.</desc><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0.0" stop-color="#e8c89a" stop-opacity="1"/><stop offset="1.0" stop-color="#c8986a" stop-opacity="1"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa" stop-opacity="1"/><stop offset="1" stop-color="#c0c8d8" stop-opacity="1"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8ecf4" stop-opacity="1"/><stop offset="1" stop-color="#b0b8ca" stop-opacity="1"/></linearGradient><clipPath id="g4"><path d="M464 48h352v216h-352Z"/></clipPath><clipPath id="g5"><path d="M464 362h352v186h-352Z"/></clipPath><radialGradient id="g6" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.4" stop-color="#fff" stop-opacity="0.36000000000000004"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><radialGradient id="g7" cx="0.5" cy="0.5" r="0.72"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.3"/></radialGradient></defs><rect x="0.0" y="0.0" width="1280.0" height="640.0" fill="url(#g1)" />
+<path d="M0 20Q640 35 1280 10" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 90Q640 84 1280 80" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 160Q640 172 1280 150" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 230Q640 248 1280 220" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 300Q640 292 1280 290" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 370Q640 381 1280 360" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 440Q640 433 1280 430" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 510Q640 497 1280 500" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 580Q640 574 1280 570" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M0 650Q640 660 1280 640" fill="none" stroke="#b0804f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/>
+<path d="M90 110q39.0 -52.0 91.0 -13.0q65.0 13.0 26.0 65.0q-26.0 65.0 -91.0 26.0q-65.0 -13.0 -26.0 -78.0Z" fill="#e8483c" opacity=".85"/>
+<path d="M1120 130q36.0 -48.0 84.0 -12.0q60.0 12.0 24.0 60.0q-24.0 60.0 -84.0 24.0q-60.0 -12.0 -24.0 -72.0Z" fill="#3f8fe0" opacity=".85"/>
+<path d="M130 540q36.0 -48.0 84.0 -12.0q60.0 12.0 24.0 60.0q-24.0 60.0 -84.0 24.0q-60.0 -12.0 -24.0 -72.0Z" fill="#4fc36b" opacity=".85"/>
+<path d="M1130 540q30 -40 70 -10q50 10 20 50q-20 50 -70 20q-50 -10 -20 -60Z" fill="#ffc93c" opacity=".85"/>
+<rect x="352.0" y="22.0" width="596.0" height="606.0" fill="#000" opacity=".25" rx="36"/>
+<rect x="340.0" y="10.0" width="600.0" height="290.0" fill="url(#g2)" rx="34"/>
+<rect x="340.0" y="322.0" width="600.0" height="300.0" fill="url(#g3)" rx="34"/>
+<rect x="380.0" y="294.0" width="520.0" height="36.0" fill="#8a94a8" rx="10"/>
+<rect x="452.0" y="36.0" width="376.0" height="240.0" fill="#1a1c26" rx="10"/>
+<rect x="452.0" y="350.0" width="376.0" height="240.0" fill="#1a1c26" rx="10"/>
+<g clip-path="url(#g4)">
+<rect x="464.0" y="48.0" width="352.0" height="216.0" fill="#8ad8f4" />
+<circle cx="745.6" cy="99.8" r="28.1" fill="#ffd23c" />
+<path d="M425.21600000000007 253.2A186.62399999999997 155.51999999999998 0 0 1 798.4639999999999 253.2" fill="none" stroke="#e8383c" stroke-width="14.256"/>
+<path d="M442.064 253.2A169.776 141.48000000000002 0 0 1 781.616 253.2" fill="none" stroke="#ff9a2c" stroke-width="14.256"/>
+<path d="M458.91200000000003 253.2A152.928 127.44 0 0 1 764.768 253.2" fill="none" stroke="#ffe03c" stroke-width="14.256"/>
+<path d="M475.7600000000001 253.2A136.07999999999996 113.39999999999998 0 0 1 747.92 253.2" fill="none" stroke="#4fc36b" stroke-width="14.256"/>
+<path d="M492.60800000000006 253.2A119.23199999999997 99.35999999999999 0 0 1 731.072 253.2" fill="none" stroke="#3f8fe0" stroke-width="14.256"/>
+<path d="M509.456 253.2A102.38399999999999 85.32 0 0 1 714.224 253.2" fill="none" stroke="#8a4ae0" stroke-width="14.256"/>
+<path d="M464 264V220.8Q552.0 190.56 640.0 225.11999999999998T816 212.16V264Z" fill="#5ac04a" />
+<rect x="710.4" y="181.9" width="42.2" height="43.2" fill="#f4e0c0" />
+<polygon points="703.4,184.1 731.5,156.0 759.7,184.1" fill="#e8483c" />
+</g>
+<g clip-path="url(#g5)">
+<rect x="464.0" y="362.0" width="352.0" height="186.0" fill="#8ad8f4" />
+<circle cx="745.6" cy="406.6" r="24.2" fill="#ffd23c" />
+<path d="M451.1360000000001 538.7A160.70399999999998 133.92 0 0 1 772.544 538.7" fill="none" stroke="#e8383c" stroke-width="12.276"/>
+<path d="M465.644 538.7A146.196 121.83 0 0 1 758.0360000000001 538.7" fill="none" stroke="#ff9a2c" stroke-width="12.276"/>
+<path d="M480.15200000000004 538.7A131.688 109.74 0 0 1 743.528 538.7" fill="none" stroke="#ffe03c" stroke-width="12.276"/>
+<path d="M494.6600000000001 538.7A117.17999999999996 97.64999999999998 0 0 1 729.02 538.7" fill="none" stroke="#4fc36b" stroke-width="12.276"/>
+<path d="M509.16800000000006 538.7A102.67199999999998 85.55999999999999 0 0 1 714.5120000000001 538.7" fill="none" stroke="#3f8fe0" stroke-width="12.276"/>
+<path d="M523.676 538.7A88.164 73.47 0 0 1 700.004 538.7" fill="none" stroke="#8a4ae0" stroke-width="12.276"/>
+<path d="M464 548V510.8Q552.0 484.76 640.0 514.52T816 503.36V548Z" fill="#5ac04a" />
+<rect x="710.4" y="477.3" width="42.2" height="37.2" fill="#f4e0c0" />
+<polygon points="703.4,479.2 731.5,455.0 759.7,479.2" fill="#e8483c" />
+</g>
+<rect x="468.0" y="554.0" width="27.0" height="28.0" fill="#222" rx="4"/>
+<rect x="499.5" y="554.0" width="27.0" height="28.0" fill="#e8383c" rx="4"/>
+<rect x="531.0" y="554.0" width="27.0" height="28.0" fill="#ff9a2c" rx="4"/>
+<rect x="562.5" y="554.0" width="27.0" height="28.0" fill="#ffe03c" rx="4"/>
+<rect x="594.0" y="554.0" width="27.0" height="28.0" fill="#4fc36b" rx="4"/>
+<rect x="625.5" y="554.0" width="27.0" height="28.0" fill="#57d0ff" rx="4"/>
+<rect x="657.0" y="554.0" width="27.0" height="28.0" fill="#3f5ae0" rx="4"/>
+<rect x="688.5" y="554.0" width="27.0" height="28.0" fill="#8a4ae0" rx="4"/>
+<rect x="720.0" y="554.0" width="27.0" height="28.0" fill="#ff7ac0" rx="4"/>
+<rect x="751.5" y="554.0" width="27.0" height="28.0" fill="#8a5a30" rx="4"/>
+<rect x="783.0" y="554.0" width="27.0" height="28.0" fill="#fff" rx="4"/>
+<rect x="380.0" y="430.0" width="44.0" height="14.0" fill="#59627a" rx="4"/>
+<rect x="395.0" y="415.0" width="14.0" height="44.0" fill="#59627a" rx="4"/>
+<circle cx="898.0" cy="436.0" r="9.0" fill="#59627a" />
+<circle cx="880.0" cy="454.0" r="9.0" fill="#59627a" />
+<circle cx="862.0" cy="436.0" r="9.0" fill="#59627a" />
+<circle cx="880.0" cy="418.0" r="9.0" fill="#59627a" />
+<circle cx="380.0" cy="150.0" r="3.0" fill="#8a94a8" />
+<circle cx="866.0" cy="150.0" r="3.0" fill="#8a94a8" />
+<circle cx="380.0" cy="162.0" r="3.0" fill="#8a94a8" />
+<circle cx="866.0" cy="162.0" r="3.0" fill="#8a94a8" />
+<circle cx="380.0" cy="174.0" r="3.0" fill="#8a94a8" />
+<circle cx="866.0" cy="174.0" r="3.0" fill="#8a94a8" />
+<circle cx="380.0" cy="186.0" r="3.0" fill="#8a94a8" />
+<circle cx="866.0" cy="186.0" r="3.0" fill="#8a94a8" />
+<circle cx="392.0" cy="150.0" r="3.0" fill="#8a94a8" />
+<circle cx="878.0" cy="150.0" r="3.0" fill="#8a94a8" />
+<circle cx="392.0" cy="162.0" r="3.0" fill="#8a94a8" />
+<circle cx="878.0" cy="162.0" r="3.0" fill="#8a94a8" />
+<circle cx="392.0" cy="174.0" r="3.0" fill="#8a94a8" />
+<circle cx="878.0" cy="174.0" r="3.0" fill="#8a94a8" />
+<circle cx="392.0" cy="186.0" r="3.0" fill="#8a94a8" />
+<circle cx="878.0" cy="186.0" r="3.0" fill="#8a94a8" />
+<circle cx="404.0" cy="150.0" r="3.0" fill="#8a94a8" />
+<circle cx="890.0" cy="150.0" r="3.0" fill="#8a94a8" />
+<circle cx="404.0" cy="162.0" r="3.0" fill="#8a94a8" />
+<circle cx="890.0" cy="162.0" r="3.0" fill="#8a94a8" />
+<circle cx="404.0" cy="174.0" r="3.0" fill="#8a94a8" />
+<circle cx="890.0" cy="174.0" r="3.0" fill="#8a94a8" />
+<circle cx="404.0" cy="186.0" r="3.0" fill="#8a94a8" />
+<circle cx="890.0" cy="186.0" r="3.0" fill="#8a94a8" />
+<circle cx="416.0" cy="150.0" r="3.0" fill="#8a94a8" />
+<circle cx="902.0" cy="150.0" r="3.0" fill="#8a94a8" />
+<circle cx="416.0" cy="162.0" r="3.0" fill="#8a94a8" />
+<circle cx="902.0" cy="162.0" r="3.0" fill="#8a94a8" />
+<circle cx="416.0" cy="174.0" r="3.0" fill="#8a94a8" />
+<circle cx="902.0" cy="174.0" r="3.0" fill="#8a94a8" />
+<circle cx="416.0" cy="186.0" r="3.0" fill="#8a94a8" />
+<circle cx="902.0" cy="186.0" r="3.0" fill="#8a94a8" />
+<g transform="translate(690 430) rotate(38)">
+<rect x="0.0" y="-14.0" width="330.0" height="28.0" fill="#23263a" rx="13"/>
+<rect x="60.0" y="-14.0" width="60.0" height="28.0" fill="#57d0ff" />
+<polygon points="-34.0,0.0 2.0,-13.0 2.0,13.0" fill="#dfe4f0" />
+</g>
+<ellipse cx="664.0" cy="409.0" rx="34.0" ry="34.0" fill="url(#g6)" />
+<g transform="translate(170 330) rotate(70)">
+<rect x="-100.0" y="-11.0" width="180.0" height="22.0" fill="#e8483c" />
+<polygon points="80.0,-11.0 118.0,0.0 80.0,11.0" fill="#f4d8b0" />
+<polygon points="106.0,-4.0 118.0,0.0 106.0,4.0" fill="#e8483c" />
+</g>
+<g transform="translate(230 360) rotate(82)">
+<rect x="-100.0" y="-11.0" width="180.0" height="22.0" fill="#4fc36b" />
+<polygon points="80.0,-11.0 118.0,0.0 80.0,11.0" fill="#f4d8b0" />
+<polygon points="106.0,-4.0 118.0,0.0 106.0,4.0" fill="#4fc36b" />
+</g>
+<rect x="0.0" y="0.0" width="1280.0" height="640.0" fill="url(#g7)" /></svg>
