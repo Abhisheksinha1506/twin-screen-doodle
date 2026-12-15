@@ -1,136 +1,131 @@
 'use strict';
-// Twin Screen Doodle — canvas renderer.
-// Dual "handheld" screens: bottom = touch paint surface + toolbar,
-// top = live preview monitor. Hit zones must match game.js handleToolbar.
+/* Twin Screen Doodle renderer: two screens of a handheld sketchbook. The
+   top screen hangs the drawing in a gallery frame with a status strip; the
+   bottom screen is the canvas with a tool dock whose buttons sit exactly on
+   the areas game.js listens to. Reads the state and draws it; it never
+   changes the rules.
+
+   Each canvas keeps its 512 x 384 stage at a fixed shape, because game.js
+   turns pointer positions into paint positions with that size. */
 const RENDER = (() => {
   const D = DATA;
-  let ctx, top;
-  function init(cv, topCv) { ctx = cv.getContext('2d'); top = topCv.getContext('2d'); }
-  let buffer;
+  const SW = 512, SH = 384;
+  const DOCK = 44;
+  const INK = '#0c1018';
+  const UI = "'Trebuchet MS',Verdana,sans-serif";
+  const TOOLS = [['pen', 'Pen'], ['fill', 'Fill'], ['eraser', 'Eraser']];
+  let ctx, top, buffer, last = null;
+
+  function init(cv, topCv) {
+    ctx = cv.getContext('2d'); top = topCv.getContext('2d');
+    window.addEventListener('resize', () => { if (last) draw(last); });
+  }
+
+  /** Sizes one canvas to its CSS box and maps the 512 x 384 stage onto it. */
+  function begin(g) {
+    const c = g.canvas, ratio = Math.min(2, window.devicePixelRatio || 1), r = c.getBoundingClientRect();
+    const pw = Math.max(1, Math.round((r.width || SW) * ratio)), ph = Math.max(1, Math.round((r.height || SH) * ratio));
+    if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
+    const k = Math.min(pw / SW, ph / SH);
+    g.setTransform(k, 0, 0, k, 0, 0);
+    g.globalAlpha = 1; g.lineJoin = 'round'; g.lineCap = 'round';
+  }
+
   // putImageData ignores the canvas transform, so copy through a canvas that drawImage can scale
-  function blit(s, target) {
+  function blit(s, target, x, y, w, h) {
     if (!buffer) { buffer = document.createElement('canvas'); buffer.width = s.w; buffer.height = s.h; }
     const b = buffer.getContext('2d'), img = b.createImageData(s.w, s.h);
     img.data.set(s.buf); b.putImageData(img, 0, 0);
-    target.imageSmoothingEnabled = false; target.drawImage(buffer, 0, 0);
+    target.imageSmoothingEnabled = false;
+    target.drawImage(buffer, x || 0, y || 0, w || s.w, h || s.h);
+    target.imageSmoothingEnabled = true;
   }
 
-  const C = {
-    bg: '#0b0f16', panel: '#141a26', panel2: '#1b2434', line: '#2b3a52',
-    txt: '#e8eef8', dim: '#8fa0bc', accent: '#ffd54f', accentDim: '#8a6d1f',
-    danger: '#ff6b6b', ok: '#7ee08a',
+  function button(g, x, y, w, h, on, label, icon) {
+    FX.box(g, x, y, w, h, 8);
+    FX.ink(g, on ? FX.fade(g, 0, y, 0, y + h, ['#ffe082', '#ffb300']) : FX.fade(g, 0, y, 0, y + h, ['#3a4656', '#252e3a']), 1.5, on ? '#fff3c4' : 'rgba(255,255,255,.14)');
+    g.save(); g.translate(x + 15, y + h / 2); icon(g, on ? INK : '#cfd8dc'); g.restore();
+    if (label) FX.text(g, label, x + 26, y + h / 2 + 0.5, { size: 11, weight: 700, font: UI, align: 'left', color: on ? INK : '#cfd8dc' });
+  }
+  const ICONS = {
+    pen(g, c) { g.rotate(-0.7); g.fillStyle = c; g.fillRect(-7, -2, 11, 4); FX.poly(g, [4, -2, 8, 0, 4, 2]); g.fill(); },
+    fill(g, c) { g.fillStyle = c; g.rotate(0.3); g.fillRect(-5, -4, 9, 8); g.beginPath(); g.arc(6, 4, 2, 0, Math.PI * 2); g.fill(); },
+    eraser(g, c) { g.rotate(-0.6); g.fillStyle = c; g.fillRect(-7, -3.5, 14, 7); g.fillStyle = '#ef9a9a'; g.fillRect(2, -3.5, 5, 7); },
+    undo(g, c) { g.strokeStyle = c; g.lineWidth = 2; g.beginPath(); g.arc(1, 1, 5, Math.PI * 1.1, Math.PI * 0.4); g.stroke(); g.fillStyle = c; FX.poly(g, [-7, -3, -2, -5, -4, 1]); g.fill(); },
+    clear(g, c) { g.strokeStyle = c; g.lineWidth = 1.8; g.beginPath(); g.moveTo(-3, -3); g.lineTo(3, 3); g.moveTo(3, -3); g.lineTo(-3, 3); g.stroke(); },
   };
-  function rr(c, x, y, w, h, r) {
-    r = Math.min(r, w / 2, h / 2);
-    c.beginPath();
-    c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
-    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
-  }
-  function btn(c, x, y, w, h, on, col) {
-    rr(c, x, y, w, h, 6); c.fillStyle = on ? (col || C.accent) : C.panel2; c.fill();
-    c.strokeStyle = on ? 'rgba(0,0,0,0.4)' : C.line; c.lineWidth = 1.5; c.stroke();
-    if (on) { c.fillStyle = 'rgba(255,255,255,0.25)'; rr(c, x + 2, y + 2, w - 4, h * 0.4, 5); c.fill(); }
-  }
-  function label(c, str, x, y, size, col, bold) {
-    c.font = (bold ? 'bold ' : '') + size + 'px "Trebuchet MS","Segoe UI",sans-serif';
-    c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(str, x, y);
-  }
 
-  // ---------- bottom: paint surface ----------
+  /** Bottom screen: the paint surface and the dock. */
   function drawPaint(s) {
-    // page behind artwork
-    ctx.fillStyle = '#101418'; ctx.fillRect(0, 0, 512, 384);
-    ctx.save(); ctx.scale(2, 2); blit(s, ctx); ctx.restore();
-
-    // toolbar strip
-    const TY = 340, TH = 44;
-    const g = ctx.createLinearGradient(0, TY, 0, 384);
-    g.addColorStop(0, '#232f42'); g.addColorStop(1, '#161e2c');
-    ctx.fillStyle = g; ctx.fillRect(0, TY, 512, TH);
-    ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(0, TY, 512, 1.5);
-
-    // tool buttons — hit zones: x 20..296 step 92 (y>352), undo 430-500, clear 500+
-    const tools = [['PEN', 'pen'], ['FILL', 'fill'], ['ERASER', 'eraser']];
-    tools.forEach((t, i) => {
-      const x = 16 + i * 94, on = s.tool === t[1];
-      btn(ctx, x, TY + 8, 86, 20, on, t[1] === 'eraser' ? '#9fb4d0' : C.accent);
-      label(ctx, t[0], x + 43, TY + 18, 9, on ? '#1a1408' : C.txt, true);
-      // tiny icon dot
-      ctx.fillStyle = on ? 'rgba(0,0,0,0.5)' : C.dim;
-      ctx.beginPath(); ctx.arc(x + 12, TY + 18, 3, 0, 7); ctx.fill();
-    });
-    // UNDO / CLEAR
-    btn(ctx, 428, TY + 8, 68, 20, false); label(ctx, 'UNDO', 462, TY + 18, 9, C.txt, true);
-    btn(ctx, 502, TY + 8, 60, 20, false, '#5a3a44'); label(ctx, 'CLEAR', 532, TY + 18, 9, '#ffb0b0', true);
-
-    // color row — hit zone y 330..352, x 60.., swatch 20px at 26px pitch
-    label(ctx, 'COLORS', 30, TY - 9, 8, C.dim, true);
+    begin(ctx);
+    ctx.fillStyle = '#f4f1ea'; ctx.fillRect(0, 0, SW, SH);
+    blit(s, ctx, 0, 0, SW, SH);
+    // dock
+    const y = SH - DOCK;
+    ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fillRect(0, y - 4, SW, 4);
+    ctx.fillStyle = FX.fade(ctx, 0, y, 0, SH, ['#2a3442', '#161c26']); ctx.fillRect(0, y, SW, DOCK);
+    ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(0, y, SW, 1);
+    // colours: game.js row y 330..352, x = 60 + i * 26
     D.COLORS.forEach((c, i) => {
-      const x = 60 + i * 26, y = TY - 24;
-      ctx.fillStyle = c; ctx.fillRect(x, y, 20, 14);
-      ctx.strokeStyle = i === s.color && s.tool !== 'eraser' ? '#fff' : 'rgba(0,0,0,0.6)';
-      ctx.lineWidth = i === s.color && s.tool !== 'eraser' ? 2 : 1; ctx.strokeRect(x + 0.5, y + 0.5, 19, 13);
+      const cx = 60 + i * 26, sel = i === s.color && s.tool !== 'eraser';
+      FX.box(ctx, cx + 1, 333, 20, 15, 5); FX.ink(ctx, c, sel ? 2.5 : 1.2, sel ? '#ffffff' : 'rgba(0,0,0,.55)');
+      if (sel) { FX.poly(ctx, [cx + 11, 329, cx + 7, 324, cx + 15, 324]); ctx.fillStyle = '#fff'; ctx.fill(); }
     });
-    // brush sizes — decorative (keyboard 1-4)
+    // tools: game.js row y > 352, x = 20 + i * 92 for pen, fill, eraser; undo 430..500; clear 500..512
+    TOOLS.forEach(([id, label], i) => button(ctx, 22 + i * 92, 355, 88, 26, s.tool === id, label, ICONS[id]));
+    // brush size (keys 1-4)
+    const bx = 304;
+    FX.text(ctx, 'SIZE', bx, 368, { size: 9, weight: 700, font: UI, align: 'left', color: '#90a4ae' });
     D.BRUSHES.forEach((b, i) => {
-      const on = s.brush === b;
-      ctx.fillStyle = on ? C.accent : C.dim;
-      ctx.beginPath(); ctx.arc(496 + i * 14, TY - 17, Math.max(1.5, b / 3), 0, 7); ctx.fill();
-      label(ctx, String(i + 1), 496 + i * 14, TY + 12, 8, on ? C.accent : C.dim);
+      const cx = bx + 40 + i * 21, on = s.brush === b;
+      FX.disc(ctx, cx, 368, Math.max(1.6, b * 0.9)); ctx.fillStyle = on ? '#ffd54f' : '#607d8b'; ctx.fill();
+      FX.text(ctx, String(i + 1), cx, 380, { size: 7, weight: 700, font: UI, color: on ? '#ffd54f' : '#546e7a' });
     });
-    // eraser hint
-    if (s.tool === 'eraser') label(ctx, 'ERASER', 300, TY + 18, 9, '#9fb4d0', true);
-    if (s.tool === 'fill') label(ctx, 'FILL', 300, TY + 18, 9, '#8fd0ff', true);
+    button(ctx, 432, 355, 66, 26, false, 'Undo', ICONS.undo);
+    FX.box(ctx, 500, 355, 11, 26, 4); FX.ink(ctx, FX.fade(ctx, 0, 355, 0, 381, ['#e57373', '#b71c1c']), 1, 'rgba(255,255,255,.25)');
+    ctx.save(); ctx.translate(505.5, 368); ctx.scale(0.75, 0.75); ICONS.clear(ctx, '#fff'); ctx.restore();
   }
 
-  // ---------- top: preview monitor ----------
+  /** Top screen: the drawing framed on a gallery wall, with a status strip. */
   function drawTop(s) {
-    top.fillStyle = '#070a10'; top.fillRect(0, 0, 512, 384);
-    // screen bezel
-    const bx = 28, by = 34, bw = 456, bh = 316;
-    {
-      top.fillStyle = '#1a2230'; rr(top, bx - 8, by - 8, bw + 16, bh + 16, 10); top.fill();
-      top.strokeStyle = '#33415c'; top.lineWidth = 2; top.stroke();
-      // LCD area
-      top.fillStyle = '#0d1119'; rr(top, bx, by, bw, bh, 6); top.fill();
-      top.save(); rr(top, bx, by, bw, bh, 6); top.clip();
-      top.fillStyle = '#101418'; top.fillRect(bx, by, bw, bh);
-      top.imageSmoothingEnabled = false;
-      // fit 256x192 into area preserving aspect
-      const sc = Math.min(bw / 256, bh / 192), ox = bx + (bw - 256 * sc) / 2, oy = by + (bh - 192 * sc) / 2;
-      top.save(); top.translate(ox, oy); top.scale(sc * 2, sc * 2); blit(s, top); top.restore();
-      // scanlines + vignette
-      top.fillStyle = 'rgba(0,0,0,0.10)';
-      for (let y = by; y < by + bh; y += 4) top.fillRect(bx, y, bw, 1.5);
-      const vg = top.createRadialGradient(bx + bw / 2, by + bh / 2, bh * 0.3, bx + bw / 2, by + bh / 2, bh * 0.75);
-      vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.5)');
-      top.fillStyle = vg; top.fillRect(bx, by, bw, bh);
-      top.restore();
-      // status bar under screen
-      top.fillStyle = '#0d1420'; top.fillRect(bx, by + bh + 6, bw, 40);
-      top.strokeStyle = '#22304a'; top.beginPath(); top.moveTo(bx, by + bh + 6); top.lineTo(bx + bw, by + bh + 6); top.stroke();
-      // brand + readout
-      label(top, 'TWIN SCREEN DOODLE', bx + 12, by + bh + 18, 11, C.accent, true);
-      top.textAlign = 'right';
-      top.font = '10px "Trebuchet MS",sans-serif'; top.fillStyle = C.dim;
-      top.fillText(`tool:${s.tool} color:${D.COLORS[s.color]} brush:${s.brush}`, bx + bw - 12, by + bh + 16);
-      top.fillText(`strokes:${s.strokes} undo:${s.undo.length}`, bx + bw - 12, by + bh + 32);
-      // blinking REC dot
-      if ((Date.now() / 500 | 0) % 2 === 0) { top.fillStyle = C.danger; top.beginPath(); top.arc(bx + bw - 12, by + bh + 24, 3, 0, 7); top.fill(); }
-    }
-    // corner screws
-    top.fillStyle = '#3a4a66';
-    for (const [sx, sy] of [[bx - 8, by - 8], [bx + bw + 8, by - 8], [bx - 8, by + bh + 8], [bx + bw + 8, by + bh + 8]]) {
-      top.beginPath(); top.arc(sx, sy, 3, 0, 7); top.fill();
-    }
-    top.fillStyle = C.dim; top.font = '9px monospace'; top.textAlign = 'center';
-    top.fillText('PREVIEW MONITOR', 256, 20);
+    begin(top);
+    const g = top;
+    g.fillStyle = FX.fade(g, 0, 0, 0, SH, ['#2b2f3a', '#1b1e26']); g.fillRect(0, 0, SW, SH);
+    g.strokeStyle = 'rgba(255,255,255,.03)'; g.lineWidth = 1;
+    for (let x = 0; x < SW; x += 16) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, SH); g.stroke(); }
+    const spot = g.createRadialGradient(SW / 2, 40, 10, SW / 2, 160, 260); spot.addColorStop(0, 'rgba(255,240,200,.22)'); spot.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = spot; g.fillRect(0, 0, SW, SH);
+    // header
+    FX.text(g, 'Twin Screen Doodle', 18, 26, { size: 20, weight: 900, font: UI, align: 'left', color: '#ffd54f', line: INK, width: 4 });
+    FX.text(g, 'v0.8.0329', 214, 28, { size: 10, weight: 700, font: UI, align: 'left', color: '#78909c' });
+    FX.text(g, 'Draw something brilliant', SW - 18, 27, { size: 12, weight: 700, font: UI, align: 'right', color: '#b0bec5' });
+    // frame
+    const fw = 288, fh = 216, fx = (SW - fw) / 2, fy = 52;
+    g.save(); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 22; g.shadowOffsetY = 10;
+    g.fillStyle = '#6d4c2f'; g.fillRect(fx - 16, fy - 16, fw + 32, fh + 32); g.restore();
+    g.fillStyle = FX.fade(g, fx - 16, fy - 16, fx + fw + 16, fy + fh + 16, ['#c8a165', '#7a5530', '#b58a52']); g.fillRect(fx - 16, fy - 16, fw + 32, fh + 32);
+    g.fillStyle = '#efe9dc'; g.fillRect(fx - 6, fy - 6, fw + 12, fh + 12);
+    blit(s, g, fx, fy, fw, fh);
+    g.strokeStyle = 'rgba(0,0,0,.3)'; g.lineWidth = 1; g.strokeRect(fx - 0.5, fy - 0.5, fw + 1, fh + 1);
+    // status strip
+    const y = SH - 64;
+    FX.box(g, 14, y, SW - 28, 50, 12); FX.ink(g, 'rgba(10,13,20,.85)', 1.5, 'rgba(255,255,255,.1)');
+    const cell = (i, label, value, swatch) => {
+      const x = 30 + i * 96;
+      FX.text(g, label, x, y + 16, { size: 9, weight: 700, font: UI, align: 'left', color: '#78909c' });
+      if (swatch) { FX.box(g, x, y + 25, 22, 14, 4); FX.ink(g, swatch, 1.2, '#fff'); }
+      FX.text(g, value, x + (swatch ? 28 : 0), y + 33, { size: 13, weight: 700, font: UI, align: 'left', color: '#eceff1', fit: swatch ? 58 : 84 });
+    };
+    const tool = TOOLS.find(([id]) => id === s.tool);
+    cell(0, 'TOOL', tool ? tool[1] : s.tool);
+    cell(1, 'COLOUR', s.tool === 'eraser' ? 'eraser' : D.COLORS[s.color], s.tool === 'eraser' ? '#ffffff' : D.COLORS[s.color]);
+    cell(2, 'BRUSH', s.brush + ' px');
+    cell(3, 'STROKES', String(s.strokes));
+    cell(4, 'UNDO', String(s.undo.length));
   }
 
-  function draw(s) {
-    drawPaint(s);
-    drawTop(s);
-  }
+  function draw(s) { last = s; drawPaint(s); drawTop(s); }
+
   return { init, draw, blit };
 })();
 if (typeof module !== 'undefined') module.exports = RENDER;
