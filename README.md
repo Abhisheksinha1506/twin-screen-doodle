@@ -8,8 +8,29 @@ Draw on one screen and see it on another: brushes, 15 colours, fill and undo.
 
 **Play it:** https://twin-screen-doodle.vercel.app
 
-
 ![twin-screen-doodle Architecture](docs/architecture.svg)
+
+<details>
+<summary>Technical Architecture &amp; Audit Flowchart (Mermaid)</summary>
+
+```mermaid
+flowchart TB
+    subgraph Entry["1. Entry & Interface (JavaScript/HTML)"]
+        UI["fx.js, render.js"]
+    end
+    subgraph Core["2. Audited Code Modules"]
+        Logic["begin, layer, mem, follow"]
+    end
+    subgraph Data["3. State, Assets & Integrations"]
+        Store["Local Runtime"]
+        Audit["[AUDIT] No CI/CD workflow (.github/workflows)"]
+    end
+    UI -->|"Invokes / Events"| Logic
+    Logic -->|"Reads / Writes"| Store
+    Logic -.->|"Audit Finding"| Audit
+```
+
+</details>
 
 ## Features
 
