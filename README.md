@@ -8,6 +8,9 @@ Draw on one screen and see it on another: brushes, 15 colours, fill and undo.
 
 **Play it:** https://twin-screen-doodle.vercel.app
 
+
+![twin-screen-doodle Architecture](docs/architecture.svg)
+
 ## Features
 
 - **Dual-screen DS presentation** — the bottom "touch screen" is the
